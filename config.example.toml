@@ -1,0 +1,31 @@
+# lazydbm - Arquivo de configuração
+# Localização: ~/.config/lazydbm/config.toml
+
+# -------------------------------------------------------------------
+# Perfis de conexão
+# -------------------------------------------------------------------
+# Cada perfil define como conectar a um banco de dados.
+# O driver é escolhido automaticamente pelo prefixo da URL:
+#   postgres://  → PostgreSQL
+#   mysql://     → MySQL
+#   sqlite:      → SQLite (sem //, aceita caminho relativo ou absoluto)
+
+[[connections]]
+name = "Produção"
+url = "postgres://usuario:senha@localhost:5432/minha_db"
+database = "minha_db"
+
+[[connections]]
+name = "Desenvolvimento"
+url = "postgres://dev:dev@localhost:5432/dev_db"
+database = "dev_db"
+
+[[connections]]
+name = "SQLite Local"
+url = "sqlite:./dados.db"
+database = "dados.db"
+
+[[connections]]
+name = "MySQL Teste"
+url = "mysql://root:root@localhost:3306/teste"
+database = "teste"

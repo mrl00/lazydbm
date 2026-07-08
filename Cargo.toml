@@ -1,0 +1,32 @@
+[package]
+name = "lazydbm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# TUI
+ratatui = "0.29"
+crossterm = "0.28"
+
+# Async runtime + banco de dados
+tokio = { version = "1", features = ["full"] }
+sqlx = { version = "0.9", features = [
+  "runtime-tokio",
+  "postgres",
+  "sqlite",
+  "mysql",
+] }
+
+# Editor SQL
+tui-textarea = "0.7"
+
+# Utilitários
+color-eyre = "0.6"                               # erros bonitos no terminal
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1.1"
+dirs = "6"
+
+[profile.release]
+opt-level = 3
+lto = true
